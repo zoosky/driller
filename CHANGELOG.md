@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.4] - 2026-12-23
+
+### Security
+- Bump `serde_json` 1.0.154 -> 1.0.157 to clear three advisories:
+  - RUSTSEC-2026-0650 (parsing a `Value` from untrusted input can overflow
+    the stack). This one reaches driller: a request with `assign` parses the
+    response body this way, so a server under test could crash the run with
+    a crafted response.
+  - RUSTSEC-2026-0649 (deserializing `RawValue` from a `Map` skips JSON
+    validation). driller does not use `RawValue`.
+  - RUSTSEC-2026-0659 (a `bool` map key can produce a non-UTF-8 error
+    message). driller has no map with `bool` keys.
+- Bump `serde`, `serde_core` and `serde_derive` 1.0.229 -> 1.0.230 and
+  `pin-project-lite` 0.2.17 -> 0.2.19; the locked versions were yanked.
+
+Lockfile-only change; no driller source is affected.
+
 ## [0.14.3] - 2026-11-27
 
 ### Fixed
@@ -557,7 +574,8 @@ See [FORK.md](https://github.com/zoosky/driller/blob/main/FORK.md) for rationale
 - Benchmark YAML format and CLI flags are fully compatible with drill 0.9.0
 - Full upstream git history preserved
 
-[Unreleased]: https://github.com/zoosky/driller/compare/0.14.3...HEAD
+[Unreleased]: https://github.com/zoosky/driller/compare/0.14.4...HEAD
+[0.14.4]: https://github.com/zoosky/driller/compare/0.14.3...0.14.4
 [0.14.3]: https://github.com/zoosky/driller/compare/0.14.2...0.14.3
 [0.14.2]: https://github.com/zoosky/driller/compare/0.14.1...0.14.2
 [0.14.1]: https://github.com/zoosky/driller/compare/0.14.0...0.14.1
